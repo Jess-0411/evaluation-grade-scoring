@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>评价规则 · 等级赋分方案</title>
+  <style>
+    :root{color-scheme:light;--ink:#262626;--muted:#666;--line:#ededed;--border:#d9d9d9;--soft:#f7f7f7;--green:#18b487;--green-dark:#08795c;--mint:#dcf5eb;--red:#d64242}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font:14px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    button:disabled{cursor:default;opacity:.5}
+    button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    input[type=radio],input[type=checkbox]{accent-color:var(--green-dark)}
+    p{margin:0}
+    h1,h2,h3{margin:0;line-height:1.4}
+    h1{font-size:18px;color:#171717}
+    h2,h3{font-size:16px}
+    [hidden]{display:none!important}
+    .app{min-height:100vh;display:grid;grid-template-columns:164px minmax(0,1fr)}
+    .sidebar{border-right:6px solid #f3f4f5}
+    .nav-heading,.nav-item{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 18px;white-space:nowrap}
+    .nav-heading{color:var(--green-dark);height:53px}
+    .nav-group{background:#f8f8f8;padding:4px 0}
+    .nav-group .nav-item{min-height:37px;padding-left:39px}
+    .nav-item.active{margin:0 3px;background:var(--mint);color:var(--green-dark);border-radius:7px}
+    .nav-other .nav-item{min-height:41px}
+    .nav-icon{display:inline-grid;width:17px;place-items:center;font-size:16px}
+    .topbar{display:flex;align-items:center;gap:22px;min-height:53px;padding:0 20px;border-bottom:1px solid var(--border)}
+    .steps{display:flex;align-self:stretch;justify-content:center;align-items:stretch;gap:27px;flex:1;padding-right:100px}
+    .step{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#767676;border-bottom:2px solid transparent}
+    .step b{display:grid;place-items:center;width:21px;height:21px;border:1px solid currentColor;border-radius:50%;font-size:12px}
+    .step.active{color:var(--green-dark);border-color:var(--green);font-weight:650}
+    .workspace{min-width:0}
+    .workspace-inner{width:min(1460px,calc(100% - clamp(32px,9vw,220px)));margin:28px auto}
+    .form-label{display:block;margin-bottom:8px}
+    .required{color:#f25555;margin-right:4px}
+    .name-control{position:relative;margin-bottom:9px}
+    .name-control input,.people-input{height:33px;border:1px solid var(--border);border-radius:4px;background:#fff;color:var(--ink);padding:0 10px;min-width:0}
+    .name-control input{width:100%;padding-right:64px}
+    .char-count{position:absolute;right:10px;top:5px;color:var(--muted)}
+    .form-row{display:grid;grid-template-columns:clamp(104px,16vw,225px) minmax(0,1fr);align-items:center;min-height:42px;border:0;padding:0;margin:0;min-inline-size:0}
+    .form-row legend{float:left;padding:0}
+    .form-row-options{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+    .form-row-options label,.modes label,.method-choices label{display:inline-flex;align-items:center;gap:5px}
+    .form-row-options input[type=radio]:disabled{appearance:none;width:14px;height:14px;margin:0;border:1px solid var(--border);border-radius:50%;background:#fff}
+    .form-row-options input[type=radio]:checked:disabled{border:4px solid var(--green);background:#fff}
+    .people-input{flex:1;min-width:120px}
+    .rules-section{margin-top:15px}
+    .table-wrap{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:5px}
+    .rule-table,.requirements{width:100%;border-collapse:collapse;text-align:left}
+    .rule-table{min-width:880px;table-layout:fixed}
+    .rule-table th,.rule-table td{padding:13px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle}
+    .rule-table thead th{height:61px;background:var(--soft);font-weight:650}
+    .rule-table tbody td,.rule-table tbody th{height:57px}
+    .rule-table tbody th{font-weight:400;overflow-wrap:anywhere}
+    .rule-table tr>:last-child{border-right:0}
+    .rule-table tbody tr:last-child>*{border-bottom:0}
+    .rule-table .range{text-align:center}
+    .heading-control{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .heading-control .picker{width:auto;max-width:100%;min-height:28px;color:var(--muted);text-align:left;overflow-wrap:anywhere}
+    .column-context{display:block;color:var(--muted);font-size:12px;font-weight:400}
+    .link,.quiet,.picker,.outline,.primary{border-radius:4px;background:#fff;border:1px solid var(--border);color:var(--ink);padding:5px 10px;min-height:32px}
+    .link,.quiet{background:transparent;border-color:transparent;color:var(--green-dark)}
+    .link{padding:2px 0;min-height:27px}
+    .link:hover,.quiet:hover{text-decoration:underline}
+    .picker:hover,.outline:hover{border-color:var(--green);color:var(--green-dark)}
+    .primary{border-color:var(--green-dark);background:var(--green-dark);color:#fff}
+    .primary:hover{background:#06644c}
+    .danger{color:var(--red);margin-left:11px}
+    .muted{color:var(--muted)}
+    .status{color:var(--green-dark);margin-top:8px}
+    .status:empty{display:none}
+    .rule-table .row-editing>*{background:var(--soft)}
+    .row-method-picker{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left}
+    .scoring-cell{overflow-wrap:anywhere;min-width:0}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+    .section-heading .form-label{margin:0}
+    .evaluation-page{min-height:100vh;background:#fff}
+    .evaluation-bar{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:10px clamp(12px,3vw,36px);border-bottom:1px solid var(--line);background:#fff}
+    .evaluation-bar h1{margin:0 auto 0 0}
+    .evaluation-bar label{font-size:13px}
+    .evaluation-bar select,.eval-select,.eval-score,.eval-search,.eval-comment{min-height:34px;border:1px solid var(--border);border-radius:4px;padding:5px 9px;color:var(--ink);background:#fff;max-width:100%;font:inherit}
+    .evaluation-bar select{width:min(290px,100%)}
+    .preview-tabs{display:flex;flex-wrap:wrap;gap:0 16px;padding:0 clamp(12px,3vw,36px);border-bottom:1px solid var(--line)}
+    .preview-tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:10px 4px}
+    .preview-tabs button[aria-pressed=true]{border-color:var(--green);color:var(--green-dark);font-weight:650}
+    .eval-desktop{display:grid;grid-template-columns:clamp(165px,18vw,250px) minmax(0,1fr);min-height:calc(100vh - 95px)}
+    .eval-people{padding:14px 10px;border-right:1px solid var(--line)}
+    .eval-people h2{padding:10px 8px 4px}
+    .eval-search{width:100%}
+    .eval-person{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#fff;color:var(--ink);padding:8px 9px;text-align:left;border-radius:4px}
+    .eval-person[aria-pressed=true]{background:var(--mint)}
+    .eval-person-state{border:1px solid var(--border);border-radius:3px;padding:0 3px;font-size:11px;white-space:nowrap}
+    .eval-workspace{min-width:0;padding:18px clamp(12px,2vw,25px) 28px}
+    .eval-current,.eval-mobile-meta{padding:10px 12px;background:#eefaf6;border-radius:4px}
+    .eval-history{margin:16px 0}
+    .eval-history h2{margin-bottom:8px}
+    .eval-table{width:100%;border-collapse:collapse;text-align:left;min-width:650px}
+    .eval-table th,.eval-table td{padding:9px 11px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:middle}
+    .eval-table th{background:var(--soft);white-space:nowrap}
+    .eval-table tr>:last-child{border-right:0}
+    .eval-table tr:last-child td{border-bottom:0}
+    .eval-table .eval-empty{text-align:center;height:116px;color:var(--muted)}
+    .eval-table .eval-total{background:#fcf1d5;white-space:nowrap}
+    .eval-table .eval-select{width:100%;min-width:100px}
+    .eval-period{background:#e7f7f2;border-radius:4px;padding:12px}
+    .eval-period .table-wrap{background:#fff}
+    .eval-mark{border-left:3px solid var(--green);padding-left:8px;font-size:15px;margin-bottom:9px}
+    .eval-standard{line-height:1.7;color:var(--muted);margin:6px 0 13px}
+    .eval-form{display:grid;gap:14px}
+    .eval-form h3,.eval-form label.eval-mark{display:block;font-weight:650}
+    .eval-card{padding:14px;background:#f0f2f3;border-radius:5px}
+    .eval-fields{display:grid;gap:15px}
+    .eval-comment{display:block;width:100%;min-height:72px;resize:vertical}
+    .eval-table .eval-comment{min-width:130px;min-height:48px}
+    .eval-score{width:100%}
+    .eval-table .eval-score{min-width:90px}
+    .grade-buttons{display:flex;gap:6px;flex-wrap:wrap}
+    .grade-buttons button{max-width:100%;min-width:64px;min-height:36px;border:1px solid var(--border);background:#fff;border-radius:4px;color:var(--ink);overflow-wrap:anywhere;padding:5px 9px}
+    .grade-buttons button[aria-pressed=true]{border-color:var(--green-dark);color:var(--green-dark);background:var(--mint);font-weight:650}
+    .eval-attachment{display:inline-grid;place-items:center;border:1px dashed var(--border);border-radius:5px;background:#fff;min-height:46px;min-width:95px;padding:6px 8px;cursor:pointer;color:var(--green-dark)}
+    .eval-attachment:focus-within{outline:2px solid var(--green)}
+    .attachment-count{display:block;color:var(--muted);font-size:12px}
+    .eval-footer{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px}
+    .eval-footer .primary{margin-left:auto}
+    .eval-footer output,.eval-total-value{color:var(--green-dark);font-weight:650}
+    .eval-status{color:var(--green-dark);margin-top:8px}
+    .eval-status:empty{display:none}
+    .eval-mobile-area{padding:15px 12px 24px;min-height:calc(100vh - 95px);background:#eef2f5}
+    .eval-mobile{width:min(100%,440px);margin-inline:auto;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+    .eval-mobile-title{text-align:center;font-size:17px;padding:10px}
+    .eval-mobile-meta{display:grid;gap:4px;border-radius:0}
+    .eval-mobile .eval-fields,.eval-mobile .eval-footer,.eval-mobile .eval-status{padding:0 14px}
+    .eval-mobile .eval-fields{padding-top:14px}
+    .eval-mobile .eval-footer{padding-top:8px;padding-bottom:14px}
+    .eval-mobile .eval-status:empty{display:none}
+    .eval-mobile .grade-buttons button{flex:0 1 calc((100% - 18px) / 4);min-width:62px;min-height:42px;border-color:var(--green);color:var(--green-dark);padding-inline:5px}
+    .eval-mobile .eval-comment{min-height:114px}
+    .eval-mobile .eval-batch-submit{width:100%}
+    .eval-mobile .eval-attachment{background:#f0f2f3;min-height:75px}
+    .eval-stepper{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px;align-items:center}
+    .eval-stepper input{text-align:center}
+    @media(max-width:680px){.eval-desktop{grid-template-columns:minmax(0,1fr)}.eval-people{border-right:0;border-bottom:1px solid var(--line)}.eval-people-list{display:flex;flex-wrap:wrap;gap:3px}.eval-person{width:auto}.eval-mobile-area{padding:8px}.evaluation-bar h1{font-size:16px}.evaluation-bar select{width:min(260px,100%)}}
+    @media(max-width:370px){.eval-mobile .grade-buttons button{min-width:56px}}
+    .spec{margin-top:22px}
+    .spec details{border-top:1px solid var(--line);padding-top:12px}
+    .spec summary{cursor:pointer;width:fit-content;color:var(--muted)}
+    .spec-content section{margin-block:12px}
+    .spec-content h3{margin-bottom:5px}
+    .spec-content h4{margin:6px 0 3px}
+    .spec-content ul,.spec-content ol{margin:5px 0;padding-left:22px}
+    .requirements{min-width:680px}
+    .requirements th,.requirements td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    .requirements th{background:var(--soft)}
+    .preview-tools{display:flex;justify-content:flex-end;margin-top:10px}
+    .foot{color:var(--muted);font-size:12px;margin-top:14px}
+    dialog{width:min(600px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:6px;color:var(--ink);box-shadow:0 12px 35px #0003}
+    dialog::backdrop{background:#0006}
+    .editor-body{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+    .editor-head,.editor-actions{display:flex;align-items:center;padding:13px 20px}
+    .editor-head{justify-content:space-between;border-bottom:1px solid var(--line)}
+    .editor-head .link{color:var(--muted);font-size:22px;line-height:1}
+    .editor-fields{overflow:auto;padding:13px 20px}
+    .editor-actions{justify-content:flex-end;gap:8px;border-top:1px solid var(--line)}
+    .method-choices,.modes,.preset-panel{min-inline-size:0;margin:0 0 12px;padding:0;border:0}
+    .method-choices,.modes,.row-fields,.grade-list-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+    .method-choices legend,.modes legend,.preset-panel legend{margin-bottom:5px;font-weight:650}
+    .preset-panel .muted,.grade-list-actions .muted{font-size:12px;margin-top:4px}
+    .grade-list{--grade-columns:54px minmax(0,1fr) 48px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+    .grade-list.with-points{--grade-columns:54px minmax(0,1fr) minmax(55px,.55fr) 48px}
+    .grade-list-head,.grade-row{display:grid;grid-template-columns:var(--grade-columns);align-items:center;gap:7px;padding:6px 8px}
+    .grade-list-head{background:var(--soft);font-weight:650}
+    .grade-row{border-top:1px solid var(--line)}
+    .grade-row>span{font-size:12px;white-space:nowrap}
+    .grade-row input{width:100%;min-width:0;height:31px;padding:3px 7px;border-radius:4px;border:1px solid var(--border)}
+    .grade-row .link{justify-self:center}
+    .grade-row [aria-invalid=true]{border-color:var(--red)}
+    .grade-list-actions{margin-top:6px}
+    .error{color:var(--red);margin-top:8px}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    @media(max-width:900px){.workspace-inner{width:calc(100% - 32px)}.steps{gap:13px;padding-right:0}}
+    @media(max-width:650px){.app{display:block}.sidebar{display:none}.topbar{align-items:flex-start;flex-direction:column;gap:4px;padding:9px 12px 0}.steps{justify-content:flex-start;gap:13px;width:100%}.step{padding-bottom:5px}.workspace-inner{margin-top:17px;width:calc(100% - 24px)}.editor-head,.editor-fields,.editor-actions{padding-inline:12px}.grade-list{--grade-columns:42px minmax(0,1fr) 35px}.grade-list.with-points{--grade-columns:42px minmax(0,1fr) minmax(45px,.55fr) 35px}.grade-list-head,.grade-row{gap:5px;padding-inline:5px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="nav-heading"><span class="nav-icon" aria-hidden="true">☑</span>评价管理</div>
+      <div class="nav-group">
+        <div class="nav-item active" aria-current="page">评价活动</div>
+        <div class="nav-item">评价规则</div>
+        <div class="nav-item">评价记录</div>
+        <div class="nav-item">评价类型</div>
+      </div>
+      <div class="nav-other">
+        <div class="nav-item"><span class="nav-icon" aria-hidden="true">♧</span>成长体系</div>
+        <div class="nav-item"><span class="nav-icon" aria-hidden="true">▤</span>积分资产</div>
+        <div class="nav-item"><span class="nav-icon" aria-hidden="true">▣</span>兑换记录</div>
+        <div class="nav-item"><span class="nav-icon" aria-hidden="true">▥</span>排行榜</div>
+        <div class="nav-item"><span class="nav-icon" aria-hidden="true">▢</span>设备管理</div>
+        <div class="nav-item"><span class="nav-icon" aria-hidden="true">▧</span>AI评价报告</div>
+        <div class="nav-item"><span class="nav-icon" aria-hidden="true">⌂</span>校园银行</div>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <h1>新建评比活动</h1>
+        <div class="steps" aria-label="新建评比活动步骤">
+          <span class="step"><b>1</b>评价信息</span>
+          <span class="step active" aria-current="step"><b>2</b>评价规则</span>
+          <span class="step"><b>3</b>评价设置</span>
+        </div>
+      </header>
+      <div class="workspace-inner">
+        <label class="form-label" for="rule-name"><span class="required" aria-hidden="true">*</span>评价规则名称</label>
+        <div class="name-control">
+          <input id="rule-name" value="学生日常行为规范（全校通用）" maxlength="30">
+          <span class="char-count"><span id="name-count">14</span> / 30</span>
+        </div>
+        <fieldset class="form-row">
+          <legend><span class="required" aria-hidden="true">*</span>评价规则</legend>
+          <div class="form-row-options"><label><input type="radio" checked disabled>新建规则</label><label><input type="radio" disabled>选择模板</label></div>
+        </fieldset>
+        <fieldset class="form-row">
+          <legend><span class="required" aria-hidden="true">*</span>参与人员</legend>
+          <div class="form-row-options"><label><input type="radio" checked disabled>学生</label><label><input type="radio" disabled>老师</label><input class="people-input" aria-label="选择参与人员" placeholder="请选择参与人员" disabled></div>
+        </fieldset>
+        <section class="rules-section" aria-labelledby="rules-title">
+          <div class="section-heading">
+            <h2 id="rules-title" class="form-label"><span class="required" aria-hidden="true">*</span>评价规则</h2>
+            <button id="open-preview" class="outline" type="button">评价端预览</button>
+          </div>
+          <div class="table-wrap" id="rule-view" tabindex="0" aria-label="评价规则表格"></div>
+          <p id="status" class="status" role="status"></p>
+          <div class="preview-tools"><button type="button" class="outline" id="reset">重置演示</button></div>
+        </section>
+    <section class="spec" aria-label="评审需求明细">
+      <details>
+        <summary>评审需求明细</summary>
+        <div class="spec-content">
+          <section><h3>1. 背景与目标</h3><p>将 ABCD 和优良中差合并到「按等级评分」入口，作为两套默认预设。配置人可在指标内调整等级名称和数量，并决定是否按等级计分。</p></section>
+          <section><h3>2. 用户与使用场景</h3><ul><li>活动配置人创建或编辑评价规则，逐项确认等级及分值。</li><li>评价者为参评人员选择等级，查看对应评价结果。</li></ul></section>
+          <section><h3>3. 需求范围</h3><h4>In Scope</h4><p>统一评分方式入口、两套默认预设、按指标增删和改名、逐档赋分、仅评等级、评价端结果预览及表头批量、单行编辑两种入口。</p><h4>Out of Scope</h4><p>活动级或学校级自定义预设库、按分数反推等级、历史记录重算、积分发放流程调整。</p></section>
+          <section><h3>4. 功能需求列表</h3><div class="table-wrap"><table class="requirements" aria-label="功能需求列表"><thead><tr><th>功能模块</th><th>功能点</th><th>需求描述</th><th>优先级（P0 / P1 / P2）</th><th>备注说明</th></tr></thead><tbody>
+            <tr><td>规则配置</td><td>选择评分方式</td><td>选择「按等级评分」进入等级配置，提供 ABCD 等级和优良中差等级两套预设。</td><td>P0</td><td>【假设】初次选择时载入 ABCD</td></tr>
+            <tr><td>规则配置</td><td>编辑等级</td><td>复制预设到编辑区，支持修改名称、添加和删除档位。单条保存作用于当前指标，再次编辑时回填已保存配置。</td><td>P0</td><td>各指标独立复制预设</td></tr>
+            <tr><td>规则配置</td><td>设定计分模式</td><td>支持「只评等级」和「等级＋分值」。启用计分后逐档必填，分值独立于指标评分范围。</td><td>P0</td><td>【假设】初次配置默认只评等级</td></tr>
+            <tr><td>规则配置</td><td>回显配置</td><td>保存后评分方式列展示档位名称加「等级」，例如 ABCDE等级。行内编辑时设置框回显本行当前选择，等级分值在弹窗和评价端回显。</td><td>P0</td><td>单个指标只保存一套等级</td></tr>
+            <tr><td>评价录入</td><td>生成等级结果</td><td>PC 下拉、PC 等级按钮和移动端等级按钮按已保存配置回显。配置 2 分时显示 A（2分），配置 0 分时显示 A（0分），分值为空时显示 A。评价规则页可进入完整评价预览页，打开时优先展示已配置等级的指标。</td><td>P0</td><td>0 分属于有效计分结果</td></tr>
+            <tr><td>规则配置</td><td>表头批量设置</td><td>将评分方式及等级配置写入当前列表全部指标。保存后可通过操作列编辑单条指标，再次应用表头配置时覆盖全部行。</td><td>P0</td><td>每行独立保存配置，批量校验通过后统一应用</td></tr>
+          </tbody></table></div></section>
+          <section><h3>5. 核心流程与交互说明</h3><ol><li>从评分方式表头打开批量弹窗。点击操作列「编辑」后，评分方式单元格显示带有当前选择的设置框。点击设置框打开弹窗，选择「按等级评分」后在弹窗内展开配置。</li><li>修改等级名称、增删档位，再选择计分模式。重新套用预设会替换当前草稿中的等级与分值。新增档位排在末尾。</li><li>批量弹窗的「应用到全部指标」覆盖当前列表。单行弹窗「确定」暂存本行配置并立即回显，弹窗「取消」保留打开前的选择。单行「保存」提交本行配置，行内「取消」恢复已保存配置。同一时间只编辑一行。</li></ol></section>
+          <section><h3>6. 异常场景与边界条件</h3><ul><li>【假设】至少两档。等级名称去除首尾空格后必填且唯一，英文大小写不区分。分值为非负整数，允许同分，高等级分值不得低于下一档。校验失败时定位对应档位。</li><li>等级分值独立配置。例如评分范围为 0–2 的指标允许保存 A＝5。</li><li>取消编辑时保留已保存配置。切换至只评等级并保存后，各档分值为空。</li><li>【待确认】现网同时启用手填分数与按等级评分时，评价端的录入及汇总规则。</li></ul></section>
+          <section><h3>7. 数据口径与埋点需求</h3><p>【假设】指标保存计分模式及有序等级列表，每档包含名称与可空分值。评价结果记录提交时的等级与分值。纯等级结果的分值为空，0 分按有效数值记录。</p><p>【假设】记录等级设置入口、预设套用、保存成功和校验失败。事件属性包含入口、预设、计分模式、等级数、失败原因和目标条数。</p></section>
+          <section><h3>8. 风险、依赖与限制</h3><ul><li>【待确认】等级分值如何进入现有得分汇总、报表和积分结算链路。实际发放积分按结算规则处理。</li><li>【假设】已有等级规则缺少赋分配置时按只评等级展示。已提交记录读取提交时的等级与分值。</li><li>表头回显最近一次批量应用的评分方式。每行显示该指标当前生效的配置。</li></ul></section>
+          <section><h3>9. 验收标准</h3><ul><li>原评分方式为「图片、视频」时，点击编辑后仍显示「图片、视频」。弹窗把视频改为文字并确定后，设置框显示「图片、文字」。取消整行编辑后恢复原选项。</li><li>从单行评分方式设置框打开弹窗后可使用两套预设，并将 ABCD 扩展为 ABCDE。评分范围为 0–2 时，允许保存 A＝5、B＝3、C＝2、D＝1、E＝0。</li><li>PC 与移动端预览验证 A（2分）、A（0分）、无分值的 A 和自定义等级。未选等级时结果为空。</li><li>表头应用更新当前列表全部指标。之后编辑单行，只更新该行。再次应用表头设置时，全部指标使用本次批量配置。</li><li>【假设】名称重复或计分模式下缺少分值时，拦截保存并定位问题档位。取消后回显原配置。</li></ul></section>
+        </div>
+      </details>
+    </section>
+        <footer class="foot">离线原型 · 演示配置仅在当前页面生效</footer>
+      </div>
+    </main>
+  </div>
+  <main class="evaluation-page" id="preview-app" aria-labelledby="evaluation-title" hidden><div id="preview"></div></main>
+  <dialog id="modal" aria-labelledby="editor-title"></dialog>
+  <script>
+    const presets = {
+      abcd: { name: 'ABCD 等级', labels: ['A', 'B', 'C', 'D'] },
+      words: { name: '优良中差等级', labels: ['优', '良', '中', '差'] },
+    };
+    function copyPreset(key, scores = []) {
+      return presets[key].labels.map((label, index) => ({ label, score: scores[index] ?? null }));
+    }
+
+    const methodOptions = [
+      ['image', '图片'], ['video', '视频'], ['text', '文字'], ['score', '分数'], ['grade', '按等级评分'],
+    ];
+    const methodLabels = Object.fromEntries(methodOptions);
+    const createRows = () => [
+      ['仪容整洁卡', '0–2'],
+      ['仪容整洁卡', '0–2'],
+      ['德育积分卡', '0–2'],
+      ['文明礼仪卡', '0–2'],
+      ['实践之星-勇于实践 乐于探索', '0–2'],
+      ['三好学生', '0–3'],
+    ].map(([name, range]) => ({ name, range, methods: ['score', 'text'], mode: 'grade', grades: null }));
+    const ruleView = document.querySelector('#rule-view');
+    const preview = document.querySelector('#preview');
+    const modal = document.querySelector('#modal');
+    const status = document.querySelector('#status');
+    let rows = createRows();
+    let lastBulk = null;
+    let rowDraft = null;
+    let dialogDraft = null;
+
+    function escapeText(value) {
+      return value.replace(/[&<>]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[character]);
+    }
+
+    function formatMethod(method, grades) {
+      if (method !== 'grade') return methodLabels[method];
+      const names = grades?.map(({ label }) => label.trim()).join('');
+      return names ? names + '等级' : methodLabels.grade;
+    }
+
+    function formatSelectedMethods(config) {
+      return config?.methods.map(method => formatMethod(method, config.grades)).join('、') || '请选择（多选）';
+    }
+
+    function renderRules() {
+      const scrollLeft = ruleView.scrollLeft;
+      const editing = rowDraft !== null;
+      const bulkLabel = formatSelectedMethods(lastBulk);
+      ruleView.innerHTML = `<table class="rule-table" aria-label="评价规则配置">
+        <colgroup><col style="width:17%"><col style="width:10%"><col style="width:25%"><col style="width:16%"><col style="width:10%"><col style="width:12%"><col style="width:10%"></colgroup>
+        <thead><tr>
+          <th scope="col">选择积分卡</th><th scope="col">评分范围</th>
+          <th scope="col"><div class="heading-control"><span><span class="required" aria-hidden="true">*</span>评分方式</span><button type="button" class="picker" data-action="batch" aria-haspopup="dialog" aria-label="批量设置评分方式" ${editing || rows.length === 0 ? 'disabled' : ''}>${escapeText(bulkLabel)} <span aria-hidden="true">⌄</span></button></div></th>
+          <th scope="col"><span class="required" aria-hidden="true">*</span>评价者<span class="column-context">请选择（多选）</span></th>
+          <th scope="col">关联系统</th><th scope="col">参评人员提交附件</th><th scope="col">操作</th>
+        </tr></thead>
+        <tbody>${rows.map((row, index) => {
+          const isEditing = rowDraft?.index === index;
+          const config = isEditing ? rowDraft.config ?? row : row;
+          const method = escapeText(formatSelectedMethods(config));
+          const scoringCell = isEditing
+            ? `<button class="picker row-method-picker" type="button" data-action="pick-method" aria-haspopup="dialog"><span class="row-method-value">${method}</span><span aria-hidden="true">⌄</span></button>`
+            : method;
+          const actions = isEditing
+            ? '<button class="link" type="button" data-action="save-row">保存</button><button class="link danger" type="button" data-action="cancel-row">取消</button>'
+            : `<button class="link" type="button" data-action="edit" data-index="${index}" aria-label="编辑第 ${index + 1} 行 ${row.name}" ${editing ? 'disabled' : ''}>编辑</button>
+              <button class="link danger" type="button" data-action="delete" data-index="${index}" aria-label="删除第 ${index + 1} 行 ${row.name}" ${editing ? 'disabled' : ''}>删除</button>`;
+          return `<tr class="${isEditing ? 'row-editing' : ''}"><th scope="row">${row.name}</th><td class="range">${row.range}</td><td class="scoring-cell">${scoringCell}</td><td>展会、签名、一年级、二年级、六年级、高一</td><td></td><td>否</td><td>${actions}</td></tr>`;
+        }).join('') || '<tr><td colspan="7">当前列表暂无指标</td></tr>'}</tbody></table>`;
+      ruleView.scrollLeft = scrollLeft;
+    }
+
+    const previewScenes = {
+      'pc-select': 'PC 单个打分',
+      'pc-buttons': 'PC 等级按钮',
+      'mobile-single': '移动端单个打分',
+      'mobile-batch': '移动端批量评分',
+    };
+    const exampleRules = [
+      { name: '艺术学习与活动参与表现', range: '0–10', methods: ['score', 'text', 'image', 'video', 'grade'], grades: copyPreset('abcd', [2, 0, 0, 0]) },
+      { name: '艺术学习与活动参与表现', range: '0–10', methods: ['score', 'text', 'image', 'video', 'grade'], grades: copyPreset('abcd') },
+    ];
+    const demoPeople = ['林小舟', '陈小满', '周星遥', '许清禾', '沈雨桐', '方知远'];
+    const previewApp = document.querySelector('#preview-app');
+    const rulesApp = document.querySelector('.app');
+    const previewEntryButton = document.querySelector('#open-preview');
+    let previewRule = '';
+    let previewPerson = 0;
+    let previewScene = 'pc-select';
+    let previewInputs = new WeakMap();
+    let previewHistory = [];
+    let rulesScroll = 0;
+
+    function gradeLabel({ label, score }) {
+      return score == null ? label : `${label}（${score}分）`;
+    }
+
+    function previewRules() {
+      return [
+        ...rows.map((row, index) => ({ key: `rule-${index}`, label: `${index + 1}. ${row.name}`, row })),
+        { key: 'example-points', label: '演示样例 · 等级＋分值', row: exampleRules[0] },
+        { key: 'example-grade', label: '演示样例 · 只评等级', row: exampleRules[1] },
+      ];
+    }
+
+    function currentRule() {
+      const choices = previewRules();
+      return choices.find(choice => choice.key === previewRule)
+        ?? choices.find(choice => choice.key.startsWith('rule-') && choice.row.grades?.length)
+        ?? choices.find(choice => choice.key === 'example-points');
+    }
+
+    function currentInput(row) {
+      if (!previewInputs.has(row)) previewInputs.set(row, new Map());
+      const people = previewInputs.get(row);
+      if (!people.has(previewPerson)) people.set(previewPerson, { grade: '', score: '', comment: '', attachments: 0 });
+      return people.get(previewPerson);
+    }
+
+    function renderGradeControl(row, input, dropdown) {
+      if (!row.grades?.length) return '<span class="muted">—</span>';
+      if (dropdown) {
+        const options = row.grades.map((grade, index) =>
+          `<option value="${index}" ${String(index) === input.grade ? 'selected' : ''}>${escapeText(gradeLabel(grade))}</option>`
+        ).join('');
+        return `<select id="preview-grade" class="eval-select" aria-label="综合评级"><option value="">请选择等级</option>${options}</select>`;
+      }
+      return `<div class="grade-buttons" role="group" aria-label="选择等级">${row.grades.map((grade, index) =>
+        `<button type="button" data-preview-grade="${index}" aria-pressed="${String(index) === input.grade}">${escapeText(gradeLabel(grade))}</button>`
+      ).join('')}</div>`;
+    }
+
+    function evaluationScore(row, input) {
+      return row.grades?.[input.grade]?.score ?? input.score;
+    }
+
+    function renderScoreControl(row, stepped) {
+      if (!row.methods.includes('score')) return '<span class="muted">—</span>';
+      const [min, max] = row.range.split('–').map(Number);
+      const score = `<input id="preview-score" class="eval-score" type="number" min="${min}" max="${max}" step="any" placeholder="请评分" aria-label="本次评分">`;
+      if (!stepped) return score;
+      return `<div class="eval-stepper"><button type="button" class="outline" data-score-step="-1" aria-label="减少分值">−</button>${score}<button type="button" class="outline" data-score-step="1" aria-label="增加分值">＋</button></div>`;
+    }
+
+    function renderComment(row) {
+      return row.methods.includes('text')
+        ? '<textarea class="eval-comment" id="preview-comment" aria-label="评语" placeholder="请输入评语" maxlength="200"></textarea>'
+        : '<span class="muted">—</span>';
+    }
+
+    function renderAttachment(row) {
+      const types = [];
+      if (row.methods.includes('image')) types.push('image/*');
+      if (row.methods.includes('video')) types.push('video/*');
+      if (!types.length) return '<span class="muted">—</span>';
+      return `<label class="eval-attachment"><input class="visually-hidden" type="file" id="preview-attachment" accept="${types.join(',')}" multiple>＋ 选择附件</label><span class="attachment-count" id="preview-attachment-count"></span>`;
+    }
+
+    function renderEvaluationFooter(mobile, batch) {
+      const resultLabel = mobile ? '合计得分' : '最终得分';
+      return `<div class="eval-footer"><span>${resultLabel} <output id="preview-result" aria-live="polite"></output></span><button type="submit" class="primary${batch ? ' eval-batch-submit' : ''}">确定</button></div>
+        <p class="eval-status" id="preview-notice" role="status"></p>`;
+    }
+
+    function renderHistory() {
+      const records = previewHistory.filter(record => record.person === previewPerson);
+      return `<section class="eval-history"><h2>评价历史</h2><div class="table-wrap"><table class="eval-table" aria-label="评价历史">
+        <thead><tr><th>序号</th><th>姓名</th><th>班级</th><th>参与次数</th><th>评价等级</th><th>最后得分</th><th>最新评价时间</th></tr></thead>
+        <tbody>${records.map((record, index) => `<tr><td>${index + 1}</td><td>${demoPeople[record.person]}</td><td>八年级3班</td><td>${records.length - index}</td><td>${escapeText(record.grade)}</td><td>${escapeText(String(record.score))}</td><td>${record.time}</td></tr>`).join('') || '<tr><td class="eval-empty" colspan="7">暂无数据</td></tr>'}</tbody></table></div></section>`;
+    }
+
+    function renderDesktop(row, input) {
+      const people = demoPeople.map((name, index) => {
+        const evaluated = previewHistory.some(record => record.person === index);
+        return `<button type="button" class="eval-person" data-preview-person="${index}" aria-pressed="${index === previewPerson}"><span class="eval-person-state">${evaluated ? '已评' : '未评'}</span>${name}</button>`;
+      }).join('');
+      const form = previewScene === 'pc-select'
+        ? `<form class="eval-period" id="evaluation-form"><h2 class="eval-mark">第1周期评价</h2>
+          <div class="table-wrap"><table class="eval-table" aria-label="周期评分">
+            <thead><tr><th>评分项</th><th>本次评分</th><th class="eval-total">最后得分</th><th>评语</th><th>图片/视频</th><th>综合评级</th><th>关联活动</th></tr></thead>
+            <tbody><tr><td>${row.name}</td><td>${renderScoreControl(row, false)}</td><td class="eval-total" id="preview-table-score">—</td><td>${renderComment(row)}</td><td>${renderAttachment(row)}</td><td>${renderGradeControl(row, input, true)}</td><td>—</td></tr></tbody>
+          </table></div>${renderEvaluationFooter(false, false)}</form>`
+        : `<h2 class="eval-mark">${row.name}</h2><p class="eval-standard">根据参与情况和任务完成质量选择评价等级。</p>
+          <form class="eval-card" id="evaluation-form">${renderEvaluationFields(row, input, false)}${renderEvaluationFooter(false, false)}</form>`;
+      return `<div class="eval-desktop">
+        <aside class="eval-people" aria-label="评价人员">
+          <input class="eval-search" id="preview-person-search" aria-label="按姓名搜索" placeholder="请输入姓名"><h2>八年级3班</h2><div class="eval-people-list">${people}</div>
+        </aside>
+        <div class="eval-workspace"><div class="eval-current">当前评价　八年级3班　<strong>${demoPeople[previewPerson]}</strong></div>
+          ${previewScene === 'pc-select' ? renderHistory() : ''}${form}</div>
+      </div>`;
+    }
+
+    function renderEvaluationFields(row, input, mobile) {
+      return `<div class="eval-fields">
+        ${row.grades?.length ? `<section><h3 class="eval-mark">等级</h3>${renderGradeControl(row, input, false)}</section>` : ''}
+        ${row.methods.includes('score') ? `<section><label class="eval-mark" for="preview-score">打分</label>${renderScoreControl(row, mobile)}</section>` : ''}
+        ${row.methods.includes('text') ? `<section><label class="eval-mark" for="preview-comment">评语</label>${renderComment(row)}</section>` : ''}
+        ${row.methods.some(method => method === 'image' || method === 'video')
+          ? `<section><h3 class="eval-mark">上传图片/视频</h3>${renderAttachment(row)}</section>` : ''}
+      </div>`;
+    }
+
+    function renderMobile(row, input) {
+      const batch = previewScene === 'mobile-batch';
+      return `<div class="eval-mobile-area"><div class="eval-mobile">
+        <h2 class="eval-mobile-title">${batch ? '批量评分' : '选择评分项'}</h2>
+        <div class="eval-mobile-meta">
+          <p>已选人员　${demoPeople[previewPerson]}</p>${batch ? '<p>已选规则　1 项</p>' : ''}
+        </div>
+        <form id="evaluation-form">
+          ${batch ? '' : `<section class="eval-fields"><div><h3 class="eval-mark">${row.name}</h3><p class="eval-standard">根据参与情况和任务完成质量选择等级并填写评语。</p></div></section>`}
+          ${renderEvaluationFields(row, input, true)}${renderEvaluationFooter(true, batch)}
+        </form>
+      </div></div>`;
+    }
+
+    function updateEvaluationResult(row, input) {
+      const score = evaluationScore(row, input);
+      const formatted = score === '' ? '—' : `${score} 分`;
+      preview.querySelector('#preview-result').textContent = formatted;
+      const tableScore = preview.querySelector('#preview-table-score');
+      if (tableScore) tableScore.textContent = formatted;
+      for (const button of preview.querySelectorAll('[data-preview-grade]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.previewGrade === input.grade));
+      }
+    }
+
+    function renderPreview() {
+      if (previewApp.hidden) return;
+      const { row, key } = currentRule();
+      previewRule = key;
+      const input = currentInput(row);
+      const tabs = Object.entries(previewScenes).map(([value, label]) =>
+        `<button type="button" data-preview-scene="${value}" aria-pressed="${value === previewScene}">${label}</button>`
+      ).join('');
+      const options = previewRules().map(choice =>
+        `<option value="${choice.key}" ${choice.key === key ? 'selected' : ''}>${choice.label}</option>`
+      ).join('');
+      preview.innerHTML = `<header class="evaluation-bar"><button id="back-to-rules" type="button" class="outline">‹ 返回评价规则</button><h1 id="evaluation-title" tabindex="-1">评价端预览</h1><label for="preview-row">评分项</label><select id="preview-row">${options}</select></header>
+        <div class="preview-tabs" role="group" aria-label="打分页">${tabs}</div>
+        ${previewScene.startsWith('mobile-') ? renderMobile(row, input) : renderDesktop(row, input)}`;
+      const score = preview.querySelector('#preview-score');
+      if (score) score.value = input.score;
+      const comment = preview.querySelector('#preview-comment');
+      if (comment) comment.value = input.comment;
+      const attachmentCount = preview.querySelector('#preview-attachment-count');
+      if (attachmentCount && input.attachments) attachmentCount.textContent = `已选 ${input.attachments} 个附件`;
+      updateEvaluationResult(row, input);
+    }
+
+    function renderGrades() {
+      const points = dialogDraft.mode === 'points';
+      return `<fieldset class="preset-panel">
+          <legend>套用预设</legend>
+          <div class="row-fields">${Object.entries(presets).map(([key, preset]) =>
+            `<button type="button" class="outline" data-action="preset" data-preset="${key}">${preset.name}</button>`
+          ).join('')}</div>
+        </fieldset>
+        <fieldset class="modes"><legend>等级计分</legend><label><input type="radio" name="mode" value="grade" ${points ? '' : 'checked'}>只评等级</label><label><input type="radio" name="mode" value="points" ${points ? 'checked' : ''}>等级＋分值</label></fieldset>
+        <div class="grade-list ${points ? 'with-points' : ''}" role="group" aria-label="等级列表">
+          <div class="grade-list-head" aria-hidden="true"><span>档位</span><span>等级名称</span>${points ? '<span>分值</span>' : ''}<span>操作</span></div>
+          ${dialogDraft.grades.map((grade, index) => `<div class="grade-row">
+            <span>第 ${index + 1} 档</span>
+            <input id="grade-label-${index}" type="text" autocomplete="off" data-field="label" data-index="${index}" aria-label="第 ${index + 1} 档等级名称" aria-describedby="form-error">
+            ${points ? `<input id="score-${index}" type="text" inputmode="numeric" autocomplete="off" data-field="score" data-index="${index}" aria-label="第 ${index + 1} 档分值" aria-describedby="grade-hint form-error">` : ''}
+            <button type="button" class="link" data-action="delete-grade" data-index="${index}" aria-label="删除第 ${index + 1} 档" ${dialogDraft.grades.length <= 2 ? 'disabled' : ''}>删除</button>
+          </div>`).join('')}
+        </div>
+        <div class="grade-list-actions"><button type="button" class="quiet" data-action="add-grade">＋ 添加等级</button><p class="muted" id="grade-hint">${points ? '至少两档，分值按档位从高到低填写，允许同分。' : '至少两档，评价端按此顺序显示。'}</p></div>`;
+    }
+
+    function renderEditor(focusTarget) {
+      const isBatch = rowDraft === null;
+      const choices = methodOptions.map(([value, label]) => `<label><input type="checkbox" name="method" value="${value}" aria-describedby="form-error" ${dialogDraft.methods.includes(value) ? 'checked' : ''}>${label}</label>`).join('');
+      const gradeFields = dialogDraft.methods.includes('grade') ? renderGrades() : '';
+      modal.innerHTML = `<form class="editor-body" novalidate>
+        <header class="editor-head"><h3 id="editor-title">${isBatch ? '批量设置评分方式' : '设置评分方式'}</h3><button type="button" class="link" data-action="cancel" aria-label="关闭">×</button></header>
+        <div class="editor-fields">
+          <fieldset class="method-choices"><legend>评分方式</legend>${choices}</fieldset>
+          ${gradeFields}<p id="form-error" class="error" role="alert" hidden></p>
+        </div>
+        <footer class="editor-actions"><button type="button" class="outline" data-action="cancel">取消</button><button type="submit" class="primary">${isBatch ? '应用到全部指标' : '确定'}</button></footer>
+      </form>`;
+      modal.querySelectorAll('[data-field]').forEach(input => {
+        input.value = dialogDraft.grades[Number(input.dataset.index)][input.dataset.field] ?? '';
+      });
+      if (focusTarget) modal.querySelector(focusTarget)?.focus();
+    }
+
+    function openMethodDialog(config) {
+      dialogDraft = {
+        methods: [...(config?.methods ?? [])],
+        mode: config?.mode ?? 'grade',
+        grades: config?.grades?.map(grade => ({ ...grade })) ?? copyPreset('abcd'),
+      };
+      renderEditor();
+      modal.showModal();
+      const firstMethod = modal.querySelector('[name="method"]:checked') ?? modal.querySelector('[name="method"]');
+      firstMethod.focus();
+    }
+
+    function closeMethodDialog() {
+      modal.close();
+      modal.replaceChildren();
+      dialogDraft = null;
+      const trigger = rowDraft ? '[data-action="pick-method"]' : '[data-action="batch"]';
+      ruleView.querySelector(trigger)?.focus({ preventScroll: true });
+    }
+
+    function closeRowEditor() {
+      const { index } = rowDraft;
+      rowDraft = null;
+      renderRules();
+      ruleView.querySelector(`[data-action="edit"][data-index="${index}"]`)?.focus({ preventScroll: true });
+    }
+
+    function clearError(form) {
+      const error = form.querySelector('#form-error');
+      error.hidden = true;
+      error.textContent = '';
+      form.querySelectorAll('[aria-invalid]').forEach(input => input.removeAttribute('aria-invalid'));
+    }
+
+    function showError(form, message, selector) {
+      const error = form.querySelector('#form-error');
+      error.textContent = message;
+      error.hidden = false;
+      const target = form.querySelector(selector);
+      target.setAttribute('aria-invalid', 'true');
+      target.focus();
+    }
+
+    function readGrades(form) {
+      const names = new Set();
+      const grades = [];
+      const points = dialogDraft.mode === 'points';
+      for (const [index, grade] of dialogDraft.grades.entries()) {
+        const label = grade.label.trim();
+        const name = label.toLowerCase();
+        const labelField = `#grade-label-${index}`;
+        if (!label || names.has(name)) {
+          showError(form, label ? `等级名称「${label}」重复，请修改。` : `请填写第 ${index + 1} 档的等级名称。`, labelField);
+          return null;
+        }
+        names.add(name);
+        let score = null;
+        if (points) {
+          const value = String(grade.score ?? '').trim();
+          const scoreField = `#score-${index}`;
+          score = Number(value);
+          if (!/^\d+$/.test(value)) {
+            showError(form, `请为「${label}」填写非负整数分值。`, scoreField);
+            return null;
+          }
+          if (!Number.isSafeInteger(score)) {
+            showError(form, `「${label}」的分值超出演示支持的整数精度。`, scoreField);
+            return null;
+          }
+          if (index > 0 && score > grades[index - 1].score) {
+            showError(form, `「${label}」的分值不得高于上一档。`, scoreField);
+            return null;
+          }
+        }
+        grades.push({ label, score });
+      }
+      return grades;
+    }
+
+    function applyConfig(row, config) {
+      Object.assign(row, {
+        methods: [...config.methods],
+        mode: config.mode,
+        grades: config.grades?.map(grade => ({ ...grade })) ?? null,
+      });
+      previewInputs.delete(row);
+    }
+
+    function confirmMethods(form) {
+      clearError(form);
+      const { methods, mode } = dialogDraft;
+      if (methods.length === 0) {
+        showError(form, '请至少选择一种评分方式。', '[name="method"]');
+        return;
+      }
+      let grades = null;
+      if (methods.includes('grade')) {
+        grades = readGrades(form);
+        if (!grades) return;
+      }
+      const config = { methods, mode: grades ? mode : 'grade', grades };
+      if (rowDraft) {
+        rowDraft.config = config;
+        ruleView.querySelector('.row-method-value').textContent = formatSelectedMethods(config);
+        closeMethodDialog();
+        return;
+      }
+      rows.forEach(row => applyConfig(row, config));
+      lastBulk = config;
+      previewRule = '';
+      closeMethodDialog();
+      renderRules();
+      ruleView.querySelector('[data-action="batch"]').focus({ preventScroll: true });
+      status.textContent = `已应用到当前列表全部 ${rows.length} 条指标。`;
+    }
+
+    function saveRow() {
+      const { index, config } = rowDraft;
+      if (config) {
+        applyConfig(rows[index], config);
+        previewRule = 'rule-' + index;
+      }
+      closeRowEditor();
+      status.textContent = `已保存第 ${index + 1} 行评分方式。`;
+    }
+
+    const ruleName = document.querySelector('#rule-name');
+    const nameCount = document.querySelector('#name-count');
+    function updateNameCount() {
+      nameCount.textContent = ruleName.value.length;
+    }
+    ruleName.addEventListener('input', updateNameCount);
+    document.querySelector('#reset').addEventListener('click', () => {
+      rowDraft = null;
+      rows = createRows();
+      lastBulk = null;
+      previewRule = '';
+      previewPerson = 0;
+      previewInputs = new WeakMap();
+      previewHistory = [];
+      ruleName.value = ruleName.defaultValue;
+      updateNameCount();
+      renderRules();
+      renderPreview();
+      status.textContent = '已恢复演示数据。';
+    });
+
+    ruleView.addEventListener('click', event => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const index = Number(button.dataset.index);
+      if (rowDraft) {
+        switch (button.dataset.action) {
+          case 'pick-method':
+            openMethodDialog(rowDraft.config ?? rows[rowDraft.index]);
+            break;
+          case 'save-row':
+            saveRow();
+            break;
+          case 'cancel-row':
+            closeRowEditor();
+            break;
+        }
+        return;
+      }
+      if (button.dataset.action === 'batch') {
+        status.textContent = '';
+        openMethodDialog(lastBulk);
+      }
+      if (button.dataset.action === 'edit') {
+        rowDraft = { index, config: null };
+        status.textContent = '';
+        renderRules();
+        ruleView.querySelector('[data-action="pick-method"]').focus();
+      }
+      if (button.dataset.action === 'delete' && window.confirm(`删除第 ${index + 1} 行「${rows[index].name}」？`)) {
+        rows.splice(index, 1);
+        previewRule = '';
+        renderRules();
+        renderPreview();
+        ruleView.focus();
+        status.textContent = '已删除该行。';
+      }
+    });
+
+    modal.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeMethodDialog();
+    });
+    modal.addEventListener('click', event => {
+      const button = event.target.closest('[data-action]');
+      if (!button || !dialogDraft) return;
+      const index = Number(button.dataset.index);
+      switch (button.dataset.action) {
+        case 'cancel':
+          closeMethodDialog();
+          break;
+        case 'preset':
+          dialogDraft.grades = copyPreset(button.dataset.preset);
+          renderEditor('#grade-label-0');
+          break;
+        case 'add-grade':
+          dialogDraft.grades.push({ label: '', score: null });
+          renderEditor(`#grade-label-${dialogDraft.grades.length - 1}`);
+          break;
+        case 'delete-grade':
+          if (dialogDraft.grades.length <= 2) break;
+          dialogDraft.grades.splice(index, 1);
+          renderEditor(`#grade-label-${Math.min(index, dialogDraft.grades.length - 1)}`);
+          break;
+      }
+    });
+    modal.addEventListener('input', event => {
+      const input = event.target;
+      if (!input.matches('[data-field]')) return;
+      dialogDraft.grades[Number(input.dataset.index)][input.dataset.field] = input.value;
+      clearError(input.form);
+    });
+    modal.addEventListener('change', event => {
+      const input = event.target;
+      if (input.name === 'method') {
+        dialogDraft.methods = Array.from(input.form.querySelectorAll('[name="method"]:checked'), field => field.value);
+        renderEditor(`[name="method"][value="${input.value}"]`);
+      }
+      if (input.name === 'mode') {
+        dialogDraft.mode = input.value;
+        renderEditor(`[name="mode"][value="${dialogDraft.mode}"]`);
+      }
+    });
+    modal.addEventListener('submit', event => {
+      event.preventDefault();
+      confirmMethods(event.target);
+    });
+
+    previewEntryButton.addEventListener('click', () => {
+      rulesScroll = window.scrollY;
+      rulesApp.hidden = true;
+      previewApp.hidden = false;
+      renderPreview();
+      preview.querySelector('#evaluation-title').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+
+    preview.addEventListener('input', event => {
+      const { id, value } = event.target;
+      if (id === 'preview-person-search') {
+        const query = value.trim();
+        for (const option of preview.querySelectorAll('[data-preview-person]')) {
+          option.hidden = !demoPeople[Number(option.dataset.previewPerson)].includes(query);
+        }
+      }
+      const { row } = currentRule();
+      const input = currentInput(row);
+      if (id === 'preview-score') {
+        input.score = value;
+        updateEvaluationResult(row, input);
+      }
+      if (id === 'preview-comment') input.comment = value;
+    });
+
+    preview.addEventListener('change', event => {
+      const { id, value, files } = event.target;
+      if (id === 'preview-row') {
+        previewRule = value;
+        renderPreview();
+        preview.querySelector('#preview-row').focus();
+        return;
+      }
+      const { row } = currentRule();
+      const input = currentInput(row);
+      if (id === 'preview-grade') {
+        input.grade = value;
+        updateEvaluationResult(row, input);
+      }
+      if (id === 'preview-attachment') {
+        input.attachments = files.length;
+        preview.querySelector('#preview-attachment-count').textContent = input.attachments ? `已选 ${input.attachments} 个附件` : '';
+      }
+    });
+
+    preview.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.id === 'back-to-rules') {
+        previewApp.hidden = true;
+        rulesApp.hidden = false;
+        previewEntryButton.focus({ preventScroll: true });
+        window.scrollTo(0, rulesScroll);
+        return;
+      }
+      if (button.hasAttribute('data-preview-scene') || button.hasAttribute('data-preview-person')) {
+        const scene = button.hasAttribute('data-preview-scene');
+        const attribute = scene ? 'data-preview-scene' : 'data-preview-person';
+        const value = button.getAttribute(attribute);
+        if (scene) previewScene = value;
+        else previewPerson = Number(value);
+        renderPreview();
+        preview.querySelector(`[${attribute}="${value}"]`).focus();
+        return;
+      }
+      const { row } = currentRule();
+      const input = currentInput(row);
+      if (button.hasAttribute('data-preview-grade')) {
+        input.grade = button.dataset.previewGrade;
+        updateEvaluationResult(row, input);
+      }
+      if (button.hasAttribute('data-score-step')) {
+        const score = preview.querySelector('#preview-score');
+        const next = Number(input.score || score.min) + Number(button.dataset.scoreStep);
+        score.value = Math.min(Number(score.max), Math.max(Number(score.min), next));
+        input.score = score.value;
+        updateEvaluationResult(row, input);
+      }
+    });
+
+    preview.addEventListener('submit', event => {
+      event.preventDefault();
+      const { row } = currentRule();
+      const input = currentInput(row);
+      const chosen = row.grades?.[input.grade];
+      if (!chosen && input.score === '' && !input.comment.trim() && !input.attachments) {
+        preview.querySelector('#preview-notice').textContent = '请填写一项评价内容。';
+        return;
+      }
+      const score = evaluationScore(row, input);
+      previewHistory.unshift({
+        person: previewPerson,
+        grade: chosen ? gradeLabel(chosen) : '—',
+        score: score === '' ? '—' : score,
+        time: new Date().toLocaleString('zh-CN', { hour12: false }),
+      });
+      renderPreview();
+      preview.querySelector('#preview-notice').textContent = '已保存到当前预览的演示记录。';
+      preview.querySelector('button[type="submit"]').focus({ preventScroll: true });
+    });
+    renderRules();
+  </script>
+</body>
+</html>
