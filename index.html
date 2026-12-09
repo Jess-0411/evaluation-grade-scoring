@@ -50,7 +50,7 @@
     .rules-section{margin-top:15px}
     .table-wrap{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:5px}
     .rule-table,.requirements{width:100%;border-collapse:collapse;text-align:left}
-    .rule-table{min-width:880px;table-layout:fixed}
+    .rule-table{min-width:980px;table-layout:fixed}
     .rule-table th,.rule-table td{padding:13px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle}
     .rule-table thead th{height:61px;background:var(--soft);font-weight:650}
     .rule-table tbody td,.rule-table tbody th{height:57px}
@@ -75,6 +75,8 @@
     .rule-table .row-editing>*{background:var(--soft)}
     .row-method-picker{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left}
     .scoring-cell{overflow-wrap:anywhere;min-width:0}
+    .attachment-tags{display:flex;flex-wrap:wrap;gap:4px}
+    .attachment-tag{display:inline-block;padding:1px 6px;border:1px solid #d9eee6;border-radius:3px;background:#f2fbf7;color:var(--green-dark);font-size:12px;white-space:nowrap}
     .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
     .section-heading .form-label{margin:0}
     .evaluation-page{min-height:100vh;background:#fff}
@@ -240,22 +242,23 @@
       <details>
         <summary>评审需求明细</summary>
         <div class="spec-content">
-          <section><h3>1. 背景与目标</h3><p>将 ABCD 和优良中差合并到「按等级评分」入口，作为两套默认预设。配置人可在指标内调整等级名称和数量，并决定是否按等级计分。</p></section>
+          <section><h3>1. 背景与目标</h3><p>将评分方式统一为「手动打分」或「按等级评分」二选一；按等级评分支持只评等级或等级赋分，并将评价附件配置从评分方式中独立出来。</p></section>
           <section><h3>2. 用户与使用场景</h3><ul><li>活动配置人创建或编辑评价规则，逐项确认等级及分值。</li><li>评价者为参评人员选择等级，查看对应评价结果。</li></ul></section>
-          <section><h3>3. 需求范围</h3><h4>In Scope</h4><p>统一评分方式入口、两套默认预设、按指标增删和改名、逐档赋分、仅评等级、评价端结果预览及表头批量、单行编辑两种入口。</p><h4>Out of Scope</h4><p>活动级或学校级自定义预设库、按分数反推等级、历史记录重算、积分发放流程调整。</p></section>
+          <section><h3>3. 需求范围</h3><h4>In Scope</h4><p>评分方式互斥配置、两套默认等级预设、等级增删改、逐档赋分、附件表头批量配置、评分方式表头批量与单行编辑、PC 与移动端评价预览、评分记录展示。</p><h4>Out of Scope</h4><p>活动级或学校级自定义预设库、按分数反推等级、历史记录重算、积分发放流程调整、附件单行编辑。</p></section>
           <section><h3>4. 功能需求列表</h3><div class="table-wrap"><table class="requirements" aria-label="功能需求列表"><thead><tr><th>功能模块</th><th>功能点</th><th>需求描述</th><th>优先级（P0 / P1 / P2）</th><th>备注说明</th></tr></thead><tbody>
-            <tr><td>规则配置</td><td>选择评分方式</td><td>选择「按等级评分」进入等级配置，提供 ABCD 等级和优良中差等级两套预设。</td><td>P0</td><td>【假设】初次选择时载入 ABCD</td></tr>
+            <tr><td>规则配置</td><td>选择评分方式</td><td>评分方式为「手动打分」和「按等级评分」单选。手动打分沿用手动打分范围；按等级评分提供「只评等级」和「等级＋分值」。</td><td>P0</td><td>默认手动打分</td></tr>
             <tr><td>规则配置</td><td>编辑等级</td><td>复制预设到编辑区，支持修改名称、添加和删除档位。单条保存作用于当前指标，再次编辑时回填已保存配置。</td><td>P0</td><td>各指标独立复制预设</td></tr>
-            <tr><td>规则配置</td><td>设定计分模式</td><td>支持「只评等级」和「等级＋分值」。启用计分后逐档必填，分值独立于指标评分范围。</td><td>P0</td><td>【假设】初次配置默认只评等级</td></tr>
-            <tr><td>规则配置</td><td>回显配置</td><td>保存后评分方式列展示档位名称加「等级」，例如 ABCDE等级。行内编辑时设置框回显本行当前选择，等级分值在弹窗和评价端回显。</td><td>P0</td><td>单个指标只保存一套等级</td></tr>
-            <tr><td>评价录入</td><td>生成等级结果</td><td>PC 下拉、PC 等级按钮和移动端等级按钮按已保存配置回显。配置 2 分时显示 A（2分），配置 0 分时显示 A（0分），分值为空时显示 A。评价规则页可进入完整评价预览页，打开时优先展示已配置等级的指标。</td><td>P0</td><td>0 分属于有效计分结果</td></tr>
-            <tr><td>规则配置</td><td>表头批量设置</td><td>将评分方式及等级配置写入当前列表全部指标。保存后可通过操作列编辑单条指标，再次应用表头配置时覆盖全部行。</td><td>P0</td><td>每行独立保存配置，批量校验通过后统一应用</td></tr>
+            <tr><td>规则配置</td><td>设定计分模式</td><td>按等级评分提供 ABCD 等级与优良中差等级预设；等级名称和数量可编辑。等级＋分值模式逐档必填，分值独立于手动打分范围。</td><td>P0</td><td>按等级评分默认只评等级</td></tr>
+            <tr><td>规则配置</td><td>回显配置</td><td>保存后评分方式列仅展示「手动打分」或「按等级评分」类型；等级名称和分值在编辑弹窗及评价端展示。</td><td>P0</td><td>单个指标只保存一种评分方式</td></tr>
+            <tr><td>规则配置</td><td>评价附件</td><td>在评分方式与评价者之间新增评价附件列。表头多选文字、视频、图片并应用到当前列表全部指标；各行展示当前附件配置。</td><td>P0</td><td>不支持单行附件编辑；默认沿用现有文字配置</td></tr>
+            <tr><td>评价录入</td><td>按评分方式录入</td><td>手动打分模式显示数字输入；按等级评分模式显示等级选项。等级＋分值时显示 A（2分），只评等级时显示 A。文字、图片、视频控件由评价附件配置控制。</td><td>P0</td><td>0 分属于有效计分结果</td></tr>
+            <tr><td>规则配置</td><td>表头批量设置</td><td>评分方式表头设置覆盖当前列表全部指标；之后单行编辑只更新该指标，再次应用表头设置覆盖全部行。</td><td>P0</td><td>每行评分方式独立保存</td></tr>
           </tbody></table></div></section>
-          <section><h3>5. 核心流程与交互说明</h3><ol><li>从评分方式表头打开批量弹窗。点击操作列「编辑」后，评分方式单元格显示带有当前选择的设置框。点击设置框打开弹窗，选择「按等级评分」后在弹窗内展开配置。</li><li>修改等级名称、增删档位，再选择计分模式。重新套用预设会替换当前草稿中的等级与分值。新增档位排在末尾。</li><li>批量弹窗的「应用到全部指标」覆盖当前列表。单行弹窗「确定」暂存本行配置并立即回显，弹窗「取消」保留打开前的选择。单行「保存」提交本行配置，行内「取消」恢复已保存配置。同一时间只编辑一行。</li></ol></section>
-          <section><h3>6. 异常场景与边界条件</h3><ul><li>【假设】至少两档。等级名称去除首尾空格后必填且唯一，英文大小写不区分。分值为非负整数，允许同分，高等级分值不得低于下一档。校验失败时定位对应档位。</li><li>等级分值独立配置。例如评分范围为 0–2 的指标允许保存 A＝5。</li><li>取消编辑时保留已保存配置。切换至只评等级并保存后，各档分值为空。</li><li>【待确认】现网同时启用手填分数与按等级评分时，评价端的录入及汇总规则。</li></ul></section>
-          <section><h3>7. 数据口径与埋点需求</h3><p>【假设】指标保存计分模式及有序等级列表，每档包含名称与可空分值。评价结果记录提交时的等级与分值。纯等级结果的分值为空，0 分按有效数值记录。</p><p>【假设】记录等级设置入口、预设套用、保存成功和校验失败。事件属性包含入口、预设、计分模式、等级数、失败原因和目标条数。</p></section>
-          <section><h3>8. 风险、依赖与限制</h3><ul><li>【待确认】等级分值如何进入现有得分汇总、报表和积分结算链路。实际发放积分按结算规则处理。</li><li>【假设】已有等级规则缺少赋分配置时按只评等级展示。已提交记录读取提交时的等级与分值。</li><li>表头回显最近一次批量应用的评分方式。每行显示该指标当前生效的配置。</li></ul></section>
-          <section><h3>9. 验收标准</h3><ul><li>原评分方式为「图片、视频」时，点击编辑后仍显示「图片、视频」。弹窗把视频改为文字并确定后，设置框显示「图片、文字」。取消整行编辑后恢复原选项。</li><li>从单行评分方式设置框打开弹窗后可使用两套预设，并将 ABCD 扩展为 ABCDE。评分范围为 0–2 时，允许保存 A＝5、B＝3、C＝2、D＝1、E＝0。</li><li>PC 与移动端预览验证 A（2分）、A（0分）、无分值的 A 和自定义等级。未选等级时结果为空。</li><li>表头应用更新当前列表全部指标。之后编辑单行，只更新该行。再次应用表头设置时，全部指标使用本次批量配置。</li><li>【假设】名称重复或计分模式下缺少分值时，拦截保存并定位问题档位。取消后回显原配置。</li></ul></section>
+          <section><h3>5. 核心流程与交互说明</h3><ol><li>评分方式表头打开批量弹窗；操作列「编辑」后保留当前评分类型回显，点击评分方式框打开单行弹窗。</li><li>评分方式选择手动打分或按等级评分。选择按等级评分后选择只评等级或等级＋分值，可套用 ABCD 或优良中差预设并增删改等级。</li><li>评价附件表头打开多选弹窗，确认后覆盖当前列表全部行。评分方式批量与单行保存互不影响。</li><li>评分方式弹窗确认后暂存草稿；单行保存提交本行，取消恢复原值。批量确认覆盖全部指标。</li></ol></section>
+          <section><h3>6. 异常场景与边界条件</h3><ul><li>至少两档。等级名称去除首尾空格后必填且唯一，英文大小写不区分。启用赋分时分值为非负整数，允许同分，分值按等级顺序不递增；错误定位到对应档位。</li><li>等级分值独立于手动打分范围。未选择等级时无等级得分，0 分属于有效结果。</li><li>清空评价附件选择表示当前列表全部指标均不收集文字、视频或图片。单行附件不单独编辑。</li><li>评分方式互斥。记录详情按提交时评分模式取值，手动分与等级分不相加。</li></ul></section>
+          <section><h3>7. 数据口径与埋点需求</h3><p>【假设】指标保存评分模式、等级计分模式及有序等级列表；评价附件保存为全列表多选配置。评价记录保存提交时的评分模式、手动分或所选等级及等级分值快照。只评等级不产生数值分，0 分按有效数值记录。</p><p>【假设】记录评分方式批量设置、单行修改、预设套用、附件批量设置、保存成功和校验失败。事件属性包含入口、评分模式、预设、等级数、附件类型、失败原因和目标条数。</p></section>
+          <section><h3>8. 风险、依赖与限制</h3><ul><li>该离线原型不连接后端；正式接入时需由服务端持久化指标配置与提交时评分模式快照。</li><li>已提交记录按其提交时保存的评分模式计算及展示；评分规则后续变更不回算历史记录。</li><li>评分方式表头回显最近一次批量应用配置；各行显示自身生效配置。附件多选由表头统一覆盖全部行。</li></ul></section>
+          <section><h3>9. 验收标准</h3><ul><li>评分方式只能选择手动打分或按等级评分；按等级评分可选择只评等级或等级＋分值。</li><li>列表评分方式列仅显示类型文案；两套预设均可套用并支持修改、添加和删除档位。等级＋分值支持 A＝5、B＝3、C＝2、D＝1、E＝0，且分值不受评分范围限制。</li><li>附件表头可多选文字、视频、图片并覆盖全部指标；行内展示与 PC/移动评价端控件一致。</li><li>评分方式表头批量、之后单行修改、再次批量覆盖的结果符合操作顺序；编辑时保留当前类型，取消后恢复。</li><li>PC 和移动端等级选项按配置显示 A（2分）、A（0分）或 A；记录详情本次评分按评分模式取值，不将手动分与等级分相加。</li></ul></section>
         </div>
       </details>
     </section>
@@ -274,10 +277,10 @@
       return presets[key].labels.map((label, index) => ({ label, score: scores[index] ?? null }));
     }
 
-    const methodOptions = [
-      ['image', '图片'], ['video', '视频'], ['text', '文字'], ['score', '分数'], ['grade', '按等级评分'],
+    const attachmentOptions = [
+      ['text', '文字'], ['video', '视频'], ['image', '图片'],
     ];
-    const methodLabels = Object.fromEntries(methodOptions);
+    const attachmentLabels = Object.fromEntries(attachmentOptions);
     const createRows = () => [
       ['仪容整洁卡', '0–2'],
       ['仪容整洁卡', '0–2'],
@@ -285,46 +288,56 @@
       ['文明礼仪卡', '0–2'],
       ['实践之星-勇于实践 乐于探索', '0–2'],
       ['三好学生', '0–3'],
-    ].map(([name, range]) => ({ name, range, methods: ['score', 'text'], mode: 'grade', grades: null }));
+    ].map(([name, range]) => ({ name, range, scoringMode: 'manual', mode: 'grade', grades: null }));
     const ruleView = document.querySelector('#rule-view');
     const preview = document.querySelector('#preview');
     const modal = document.querySelector('#modal');
     const status = document.querySelector('#status');
     let rows = createRows();
     let lastBulk = null;
+    let selectedAttachments = ['text'];
     let rowDraft = null;
     let dialogDraft = null;
+    let attachmentDraft = null;
+    let dialogKind = 'scoring';
 
     function escapeText(value) {
       return value.replace(/[&<>]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[character]);
     }
 
-    function formatMethod(method, grades) {
-      if (method !== 'grade') return methodLabels[method];
-      const names = grades?.map(({ label }) => label.trim()).join('');
-      return names ? names + '等级' : methodLabels.grade;
+    function formatScoring(config) {
+      if (config?.scoringMode === 'grade') return '按等级评分';
+      return config?.scoringMode === 'manual' ? '手动打分' : '请选择';
     }
 
-    function formatSelectedMethods(config) {
-      return config?.methods.map(method => formatMethod(method, config.grades)).join('、') || '请选择（多选）';
+    function formatAttachments(values) {
+      return values?.map(value => attachmentLabels[value]).filter(Boolean).join('、') || '请选择（多选）';
+    }
+
+    function renderAttachmentTags(values) {
+      return values?.length
+        ? `<div class="attachment-tags" aria-label="已选评价附件">${values.map(value => `<span class="attachment-tag">${escapeText(attachmentLabels[value])}</span>`).join('')}</div>`
+        : '<span class="muted">—</span>';
     }
 
     function renderRules() {
       const scrollLeft = ruleView.scrollLeft;
       const editing = rowDraft !== null;
-      const bulkLabel = formatSelectedMethods(lastBulk);
+      const bulkLabel = formatScoring(lastBulk);
+      const attachmentLabel = formatAttachments(selectedAttachments);
       ruleView.innerHTML = `<table class="rule-table" aria-label="评价规则配置">
-        <colgroup><col style="width:17%"><col style="width:10%"><col style="width:25%"><col style="width:16%"><col style="width:10%"><col style="width:12%"><col style="width:10%"></colgroup>
+        <colgroup><col style="width:16%"><col style="width:9%"><col style="width:20%"><col style="width:15%"><col style="width:13%"><col style="width:9%"><col style="width:10%"><col style="width:8%"></colgroup>
         <thead><tr>
-          <th scope="col">选择积分卡</th><th scope="col">评分范围</th>
+          <th scope="col">选择积分卡</th><th scope="col">手动打分范围</th>
           <th scope="col"><div class="heading-control"><span><span class="required" aria-hidden="true">*</span>评分方式</span><button type="button" class="picker" data-action="batch" aria-haspopup="dialog" aria-label="批量设置评分方式" ${editing || rows.length === 0 ? 'disabled' : ''}>${escapeText(bulkLabel)} <span aria-hidden="true">⌄</span></button></div></th>
+          <th scope="col"><div class="heading-control"><span>评价附件</span><button type="button" class="picker" data-action="batch-attachments" aria-haspopup="dialog" aria-label="批量设置评价附件" ${editing || rows.length === 0 ? 'disabled' : ''}>${escapeText(attachmentLabel)} <span aria-hidden="true">⌄</span></button></div></th>
           <th scope="col"><span class="required" aria-hidden="true">*</span>评价者<span class="column-context">请选择（多选）</span></th>
           <th scope="col">关联系统</th><th scope="col">参评人员提交附件</th><th scope="col">操作</th>
         </tr></thead>
         <tbody>${rows.map((row, index) => {
           const isEditing = rowDraft?.index === index;
           const config = isEditing ? rowDraft.config ?? row : row;
-          const method = escapeText(formatSelectedMethods(config));
+          const method = escapeText(formatScoring(config));
           const scoringCell = isEditing
             ? `<button class="picker row-method-picker" type="button" data-action="pick-method" aria-haspopup="dialog"><span class="row-method-value">${method}</span><span aria-hidden="true">⌄</span></button>`
             : method;
@@ -332,8 +345,8 @@
             ? '<button class="link" type="button" data-action="save-row">保存</button><button class="link danger" type="button" data-action="cancel-row">取消</button>'
             : `<button class="link" type="button" data-action="edit" data-index="${index}" aria-label="编辑第 ${index + 1} 行 ${row.name}" ${editing ? 'disabled' : ''}>编辑</button>
               <button class="link danger" type="button" data-action="delete" data-index="${index}" aria-label="删除第 ${index + 1} 行 ${row.name}" ${editing ? 'disabled' : ''}>删除</button>`;
-          return `<tr class="${isEditing ? 'row-editing' : ''}"><th scope="row">${row.name}</th><td class="range">${row.range}</td><td class="scoring-cell">${scoringCell}</td><td>展会、签名、一年级、二年级、六年级、高一</td><td></td><td>否</td><td>${actions}</td></tr>`;
-        }).join('') || '<tr><td colspan="7">当前列表暂无指标</td></tr>'}</tbody></table>`;
+          return `<tr class="${isEditing ? 'row-editing' : ''}"><th scope="row">${row.name}</th><td class="range">${row.range}</td><td class="scoring-cell">${scoringCell}</td><td>${renderAttachmentTags(selectedAttachments)}</td><td>展会、签名、一年级、二年级、六年级、高一</td><td>否</td><td></td><td>${actions}</td></tr>`;
+        }).join('') || '<tr><td colspan="8">当前列表暂无指标</td></tr>'}</tbody></table>`;
       ruleView.scrollLeft = scrollLeft;
     }
 
@@ -344,8 +357,8 @@
       'mobile-batch': '移动端批量评分',
     };
     const exampleRules = [
-      { name: '艺术学习与活动参与表现', range: '0–10', methods: ['score', 'text', 'image', 'video', 'grade'], grades: copyPreset('abcd', [2, 0, 0, 0]) },
-      { name: '艺术学习与活动参与表现', range: '0–10', methods: ['score', 'text', 'image', 'video', 'grade'], grades: copyPreset('abcd') },
+      { name: '艺术学习与活动参与表现', range: '0–10', scoringMode: 'grade', mode: 'points', grades: copyPreset('abcd', [2, 0, 0, 0]) },
+      { name: '艺术学习与活动参与表现', range: '0–10', scoringMode: 'grade', mode: 'grade', grades: copyPreset('abcd') },
     ];
     const demoPeople = ['林小舟', '陈小满', '周星遥', '许清禾', '沈雨桐', '方知远'];
     const previewApp = document.querySelector('#preview-app');
@@ -373,7 +386,7 @@
     function currentRule() {
       const choices = previewRules();
       return choices.find(choice => choice.key === previewRule)
-        ?? choices.find(choice => choice.key.startsWith('rule-') && choice.row.grades?.length)
+        ?? choices.find(choice => choice.key.startsWith('rule-'))
         ?? choices.find(choice => choice.key === 'example-points');
     }
 
@@ -385,12 +398,12 @@
     }
 
     function renderGradeControl(row, input, dropdown) {
-      if (!row.grades?.length) return '<span class="muted">—</span>';
+      if (row.scoringMode !== 'grade' || !row.grades?.length) return '<span class="muted">—</span>';
       if (dropdown) {
         const options = row.grades.map((grade, index) =>
           `<option value="${index}" ${String(index) === input.grade ? 'selected' : ''}>${escapeText(gradeLabel(grade))}</option>`
         ).join('');
-        return `<select id="preview-grade" class="eval-select" aria-label="综合评级"><option value="">请选择等级</option>${options}</select>`;
+        return `<select id="preview-grade" class="eval-select" aria-label="评分等级"><option value="">请选择等级</option>${options}</select>`;
       }
       return `<div class="grade-buttons" role="group" aria-label="选择等级">${row.grades.map((grade, index) =>
         `<button type="button" data-preview-grade="${index}" aria-pressed="${String(index) === input.grade}">${escapeText(gradeLabel(grade))}</button>`
@@ -398,11 +411,13 @@
     }
 
     function evaluationScore(row, input) {
-      return row.grades?.[input.grade]?.score ?? input.score;
+      if (row.scoringMode === 'manual') return input.score;
+      if (row.mode !== 'points' || input.grade === '') return '';
+      return row.grades?.[input.grade]?.score ?? '';
     }
 
     function renderScoreControl(row, stepped) {
-      if (!row.methods.includes('score')) return '<span class="muted">—</span>';
+      if (row.scoringMode !== 'manual') return '<span class="muted">—</span>';
       const [min, max] = row.range.split('–').map(Number);
       const score = `<input id="preview-score" class="eval-score" type="number" min="${min}" max="${max}" step="any" placeholder="请评分" aria-label="本次评分">`;
       if (!stepped) return score;
@@ -410,17 +425,31 @@
     }
 
     function renderComment(row) {
-      return row.methods.includes('text')
+      return selectedAttachments.includes('text')
         ? '<textarea class="eval-comment" id="preview-comment" aria-label="评语" placeholder="请输入评语" maxlength="200"></textarea>'
         : '<span class="muted">—</span>';
     }
 
     function renderAttachment(row) {
       const types = [];
-      if (row.methods.includes('image')) types.push('image/*');
-      if (row.methods.includes('video')) types.push('video/*');
+      if (selectedAttachments.includes('image')) types.push('image/*');
+      if (selectedAttachments.includes('video')) types.push('video/*');
       if (!types.length) return '<span class="muted">—</span>';
       return `<label class="eval-attachment"><input class="visually-hidden" type="file" id="preview-attachment" accept="${types.join(',')}" multiple>＋ 选择附件</label><span class="attachment-count" id="preview-attachment-count"></span>`;
+    }
+
+    function evaluationHint(row) {
+      if (row.scoringMode === 'grade') return '根据参与情况和任务完成质量选择评价等级。';
+      return selectedAttachments.includes('text')
+        ? '请根据评价标准进行手动打分并填写文字评价。'
+        : '请根据评价标准进行手动打分。';
+    }
+
+    function attachmentUploadTitle() {
+      const hasImage = selectedAttachments.includes('image');
+      const hasVideo = selectedAttachments.includes('video');
+      if (hasImage && hasVideo) return '上传图片/视频';
+      return hasImage ? '上传图片' : '上传视频';
     }
 
     function renderEvaluationFooter(mobile, batch) {
@@ -444,10 +473,10 @@
       const form = previewScene === 'pc-select'
         ? `<form class="eval-period" id="evaluation-form"><h2 class="eval-mark">第1周期评价</h2>
           <div class="table-wrap"><table class="eval-table" aria-label="周期评分">
-            <thead><tr><th>评分项</th><th>本次评分</th><th class="eval-total">最后得分</th><th>评语</th><th>图片/视频</th><th>综合评级</th><th>关联活动</th></tr></thead>
-            <tbody><tr><td>${row.name}</td><td>${renderScoreControl(row, false)}</td><td class="eval-total" id="preview-table-score">—</td><td>${renderComment(row)}</td><td>${renderAttachment(row)}</td><td>${renderGradeControl(row, input, true)}</td><td>—</td></tr></tbody>
+            <thead><tr><th>评分项</th><th>本次评分</th><th class="eval-total">最后得分</th><th>评语</th><th>评价附件</th><th>评分等级</th><th>关联活动</th></tr></thead>
+            <tbody><tr><td>${row.name}</td><td id="preview-table-current-score">${row.scoringMode === 'manual' ? renderScoreControl(row, false) : '<span class="muted">—</span>'}</td><td class="eval-total" id="preview-table-score">—</td><td>${renderComment(row)}</td><td>${renderAttachment(row)}</td><td>${renderGradeControl(row, input, true)}</td><td>—</td></tr></tbody>
           </table></div>${renderEvaluationFooter(false, false)}</form>`
-        : `<h2 class="eval-mark">${row.name}</h2><p class="eval-standard">根据参与情况和任务完成质量选择评价等级。</p>
+        : `<h2 class="eval-mark">${row.name}</h2><p class="eval-standard">${evaluationHint(row)}</p>
           <form class="eval-card" id="evaluation-form">${renderEvaluationFields(row, input, false)}${renderEvaluationFooter(false, false)}</form>`;
       return `<div class="eval-desktop">
         <aside class="eval-people" aria-label="评价人员">
@@ -460,11 +489,11 @@
 
     function renderEvaluationFields(row, input, mobile) {
       return `<div class="eval-fields">
-        ${row.grades?.length ? `<section><h3 class="eval-mark">等级</h3>${renderGradeControl(row, input, false)}</section>` : ''}
-        ${row.methods.includes('score') ? `<section><label class="eval-mark" for="preview-score">打分</label>${renderScoreControl(row, mobile)}</section>` : ''}
-        ${row.methods.includes('text') ? `<section><label class="eval-mark" for="preview-comment">评语</label>${renderComment(row)}</section>` : ''}
-        ${row.methods.some(method => method === 'image' || method === 'video')
-          ? `<section><h3 class="eval-mark">上传图片/视频</h3>${renderAttachment(row)}</section>` : ''}
+        ${row.scoringMode === 'grade' ? `<section><h3 class="eval-mark">等级</h3>${renderGradeControl(row, input, false)}</section>` : ''}
+        ${row.scoringMode === 'manual' ? `<section><label class="eval-mark" for="preview-score">手动打分</label>${renderScoreControl(row, mobile)}</section>` : ''}
+        ${selectedAttachments.includes('text') ? `<section><label class="eval-mark" for="preview-comment">文字</label>${renderComment(row)}</section>` : ''}
+        ${selectedAttachments.some(type => type === 'image' || type === 'video')
+          ? `<section><h3 class="eval-mark">${attachmentUploadTitle()}</h3>${renderAttachment(row)}</section>` : ''}
       </div>`;
     }
 
@@ -476,7 +505,7 @@
           <p>已选人员　${demoPeople[previewPerson]}</p>${batch ? '<p>已选规则　1 项</p>' : ''}
         </div>
         <form id="evaluation-form">
-          ${batch ? '' : `<section class="eval-fields"><div><h3 class="eval-mark">${row.name}</h3><p class="eval-standard">根据参与情况和任务完成质量选择等级并填写评语。</p></div></section>`}
+          ${batch ? '' : `<section class="eval-fields"><div><h3 class="eval-mark">${row.name}</h3><p class="eval-standard">${evaluationHint(row)}</p></div></section>`}
           ${renderEvaluationFields(row, input, true)}${renderEvaluationFooter(true, batch)}
         </form>
       </div></div>`;
@@ -484,10 +513,12 @@
 
     function updateEvaluationResult(row, input) {
       const score = evaluationScore(row, input);
-      const formatted = score === '' ? '—' : `${score} 分`;
+      const formatted = score === '' || score == null ? '—' : `${score} 分`;
       preview.querySelector('#preview-result').textContent = formatted;
       const tableScore = preview.querySelector('#preview-table-score');
       if (tableScore) tableScore.textContent = formatted;
+      const tableCurrentScore = preview.querySelector('#preview-table-current-score');
+      if (tableCurrentScore && row.scoringMode === 'grade') tableCurrentScore.textContent = formatted;
       for (const button of preview.querySelectorAll('[data-preview-grade]')) {
         button.setAttribute('aria-pressed', String(button.dataset.previewGrade === input.grade));
       }
@@ -524,7 +555,7 @@
             `<button type="button" class="outline" data-action="preset" data-preset="${key}">${preset.name}</button>`
           ).join('')}</div>
         </fieldset>
-        <fieldset class="modes"><legend>等级计分</legend><label><input type="radio" name="mode" value="grade" ${points ? '' : 'checked'}>只评等级</label><label><input type="radio" name="mode" value="points" ${points ? 'checked' : ''}>等级＋分值</label></fieldset>
+        <fieldset class="modes"><legend>等级计分方式</legend><label><input type="radio" name="mode" value="grade" ${points ? '' : 'checked'}>只评等级</label><label><input type="radio" name="mode" value="points" ${points ? 'checked' : ''}>等级＋分值</label></fieldset>
         <div class="grade-list ${points ? 'with-points' : ''}" role="group" aria-label="等级列表">
           <div class="grade-list-head" aria-hidden="true"><span>档位</span><span>等级名称</span>${points ? '<span>分值</span>' : ''}<span>操作</span></div>
           ${dialogDraft.grades.map((grade, index) => `<div class="grade-row">
@@ -539,15 +570,14 @@
 
     function renderEditor(focusTarget) {
       const isBatch = rowDraft === null;
-      const choices = methodOptions.map(([value, label]) => `<label><input type="checkbox" name="method" value="${value}" aria-describedby="form-error" ${dialogDraft.methods.includes(value) ? 'checked' : ''}>${label}</label>`).join('');
-      const gradeFields = dialogDraft.methods.includes('grade') ? renderGrades() : '';
+      const gradeFields = dialogDraft.scoringMode === 'grade' ? renderGrades() : '';
       modal.innerHTML = `<form class="editor-body" novalidate>
         <header class="editor-head"><h3 id="editor-title">${isBatch ? '批量设置评分方式' : '设置评分方式'}</h3><button type="button" class="link" data-action="cancel" aria-label="关闭">×</button></header>
         <div class="editor-fields">
-          <fieldset class="method-choices"><legend>评分方式</legend>${choices}</fieldset>
+          <fieldset class="method-choices"><legend>评分方式（二选一）</legend><label><input type="radio" name="scoringMode" value="manual" aria-describedby="form-error" ${dialogDraft.scoringMode === 'manual' ? 'checked' : ''}>手动打分</label><label><input type="radio" name="scoringMode" value="grade" aria-describedby="form-error" ${dialogDraft.scoringMode === 'grade' ? 'checked' : ''}>按等级评分</label></fieldset>
           ${gradeFields}<p id="form-error" class="error" role="alert" hidden></p>
         </div>
-        <footer class="editor-actions"><button type="button" class="outline" data-action="cancel">取消</button><button type="submit" class="primary">${isBatch ? '应用到全部指标' : '确定'}</button></footer>
+        <footer class="editor-actions"><button type="button" class="outline" data-action="cancel">取消</button><button type="submit" class="primary">${isBatch ? '确认' : '确定'}</button></footer>
       </form>`;
       modal.querySelectorAll('[data-field]').forEach(input => {
         input.value = dialogDraft.grades[Number(input.dataset.index)][input.dataset.field] ?? '';
@@ -556,22 +586,41 @@
     }
 
     function openMethodDialog(config) {
+      dialogKind = 'scoring';
       dialogDraft = {
-        methods: [...(config?.methods ?? [])],
+        scoringMode: config?.scoringMode ?? 'manual',
         mode: config?.mode ?? 'grade',
         grades: config?.grades?.map(grade => ({ ...grade })) ?? copyPreset('abcd'),
       };
       renderEditor();
       modal.showModal();
-      const firstMethod = modal.querySelector('[name="method"]:checked') ?? modal.querySelector('[name="method"]');
-      firstMethod.focus();
+      modal.querySelector('[name="scoringMode"]:checked')?.focus();
+    }
+
+    function renderAttachmentEditor() {
+      modal.innerHTML = `<form class="editor-body" novalidate>
+        <header class="editor-head"><h3 id="editor-title">批量设置评价附件</h3><button type="button" class="link" data-action="cancel" aria-label="关闭">×</button></header>
+        <div class="editor-fields"><fieldset class="method-choices"><legend>选择参评人员可提交的内容（可多选）</legend>${attachmentOptions.map(([value, label]) => `<label><input type="checkbox" name="attachment" value="${value}" ${attachmentDraft.includes(value) ? 'checked' : ''}>${label}</label>`).join('')}</fieldset><p class="muted">应用后会覆盖当前列表全部指标；取消全部选择表示不收集评价附件。</p></div>
+        <footer class="editor-actions"><button type="button" class="outline" data-action="cancel">取消</button><button type="submit" class="primary">确认</button></footer>
+      </form>`;
+    }
+
+    function openAttachmentDialog() {
+      dialogKind = 'attachments';
+      attachmentDraft = [...selectedAttachments];
+      renderAttachmentEditor();
+      modal.showModal();
+      modal.querySelector('[name="attachment"]')?.focus();
     }
 
     function closeMethodDialog() {
+      const kind = dialogKind;
       modal.close();
       modal.replaceChildren();
       dialogDraft = null;
-      const trigger = rowDraft ? '[data-action="pick-method"]' : '[data-action="batch"]';
+      attachmentDraft = null;
+      dialogKind = 'scoring';
+      const trigger = kind === 'attachments' ? '[data-action="batch-attachments"]' : rowDraft ? '[data-action="pick-method"]' : '[data-action="batch"]';
       ruleView.querySelector(trigger)?.focus({ preventScroll: true });
     }
 
@@ -636,7 +685,7 @@
 
     function applyConfig(row, config) {
       Object.assign(row, {
-        methods: [...config.methods],
+        scoringMode: config.scoringMode,
         mode: config.mode,
         grades: config.grades?.map(grade => ({ ...grade })) ?? null,
       });
@@ -645,20 +694,16 @@
 
     function confirmMethods(form) {
       clearError(form);
-      const { methods, mode } = dialogDraft;
-      if (methods.length === 0) {
-        showError(form, '请至少选择一种评分方式。', '[name="method"]');
-        return;
-      }
+      const { scoringMode, mode } = dialogDraft;
       let grades = null;
-      if (methods.includes('grade')) {
+      if (scoringMode === 'grade') {
         grades = readGrades(form);
         if (!grades) return;
       }
-      const config = { methods, mode: grades ? mode : 'grade', grades };
+      const config = { scoringMode, mode: grades ? mode : 'grade', grades };
       if (rowDraft) {
         rowDraft.config = config;
-        ruleView.querySelector('.row-method-value').textContent = formatSelectedMethods(config);
+        ruleView.querySelector('.row-method-value').textContent = formatScoring(config);
         closeMethodDialog();
         return;
       }
@@ -669,6 +714,14 @@
       renderRules();
       ruleView.querySelector('[data-action="batch"]').focus({ preventScroll: true });
       status.textContent = `已应用到当前列表全部 ${rows.length} 条指标。`;
+    }
+
+    function confirmAttachments() {
+      selectedAttachments = [...attachmentDraft];
+      closeMethodDialog();
+      renderRules();
+      renderPreview();
+      status.textContent = `已将评价附件应用到当前列表全部 ${rows.length} 条指标。`;
     }
 
     function saveRow() {
@@ -691,6 +744,7 @@
       rowDraft = null;
       rows = createRows();
       lastBulk = null;
+      selectedAttachments = ['text'];
       previewRule = '';
       previewPerson = 0;
       previewInputs = new WeakMap();
@@ -722,7 +776,11 @@
       }
       if (button.dataset.action === 'batch') {
         status.textContent = '';
-        openMethodDialog(lastBulk);
+        openMethodDialog(lastBulk ?? { scoringMode: 'manual' });
+      }
+      if (button.dataset.action === 'batch-attachments') {
+        status.textContent = '';
+        openAttachmentDialog();
       }
       if (button.dataset.action === 'edit') {
         rowDraft = { index, config: null };
@@ -746,12 +804,15 @@
     });
     modal.addEventListener('click', event => {
       const button = event.target.closest('[data-action]');
-      if (!button || !dialogDraft) return;
+      if (!button) return;
       const index = Number(button.dataset.index);
       switch (button.dataset.action) {
         case 'cancel':
           closeMethodDialog();
           break;
+      }
+      if (dialogKind !== 'scoring' || !dialogDraft) return;
+      switch (button.dataset.action) {
         case 'preset':
           dialogDraft.grades = copyPreset(button.dataset.preset);
           renderEditor('#grade-label-0');
@@ -775,9 +836,12 @@
     });
     modal.addEventListener('change', event => {
       const input = event.target;
-      if (input.name === 'method') {
-        dialogDraft.methods = Array.from(input.form.querySelectorAll('[name="method"]:checked'), field => field.value);
-        renderEditor(`[name="method"][value="${input.value}"]`);
+      if (input.name === 'attachment') {
+        attachmentDraft = Array.from(input.form.querySelectorAll('[name="attachment"]:checked'), field => field.value);
+      }
+      if (input.name === 'scoringMode') {
+        dialogDraft.scoringMode = input.value;
+        renderEditor(`[name="scoringMode"][value="${dialogDraft.scoringMode}"]`);
       }
       if (input.name === 'mode') {
         dialogDraft.mode = input.value;
@@ -786,7 +850,8 @@
     });
     modal.addEventListener('submit', event => {
       event.preventDefault();
-      confirmMethods(event.target);
+      if (dialogKind === 'attachments') confirmAttachments();
+      else confirmMethods(event.target);
     });
 
     previewEntryButton.addEventListener('click', () => {
