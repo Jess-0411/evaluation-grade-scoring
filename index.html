@@ -473,8 +473,8 @@
       const form = previewScene === 'pc-select'
         ? `<form class="eval-period" id="evaluation-form"><h2 class="eval-mark">第1周期评价</h2>
           <div class="table-wrap"><table class="eval-table" aria-label="周期评分">
-            <thead><tr><th>评分项</th><th>本次评分</th><th class="eval-total">最后得分</th><th>手动打分</th><th>评价等级</th><th>评语</th><th>评价附件</th><th>关联活动</th></tr></thead>
-            <tbody><tr><td>${row.name}</td><td id="preview-table-current-score">—</td><td class="eval-total" id="preview-table-score">—</td><td id="preview-table-manual-score">${renderScoreControl(row, false)}</td><td id="preview-table-grade">${renderGradeControl(row, input, true)}</td><td>${renderComment(row)}</td><td>${renderAttachment(row)}</td><td>—</td></tr></tbody>
+            <thead><tr><th>评分项</th><th>手动打分</th><th>评价等级</th><th class="eval-total">最后得分</th><th>评语</th><th>评价附件</th><th>关联活动</th></tr></thead>
+            <tbody><tr><td>${row.name}</td><td id="preview-table-manual-score">${renderScoreControl(row, false)}</td><td id="preview-table-grade">${renderGradeControl(row, input, true)}</td><td class="eval-total" id="preview-table-score">—</td><td>${renderComment(row)}</td><td>${renderAttachment(row)}</td><td>—</td></tr></tbody>
           </table></div>${renderEvaluationFooter(false, false)}</form>`
         : `<h2 class="eval-mark">${row.name}</h2><p class="eval-standard">${evaluationHint(row)}</p>
           <form class="eval-card" id="evaluation-form">${renderEvaluationFields(row, input, false)}${renderEvaluationFooter(false, false)}</form>`;
@@ -517,8 +517,6 @@
       preview.querySelector('#preview-result').textContent = formatted;
       const tableScore = preview.querySelector('#preview-table-score');
       if (tableScore) tableScore.textContent = formatted;
-      const tableCurrentScore = preview.querySelector('#preview-table-current-score');
-      if (tableCurrentScore) tableCurrentScore.textContent = formatted;
       for (const button of preview.querySelectorAll('[data-preview-grade]')) {
         button.setAttribute('aria-pressed', String(button.dataset.previewGrade === input.grade));
       }
