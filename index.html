@@ -489,7 +489,7 @@
 
     function renderEvaluationFields(row, input, mobile) {
       return `<div class="eval-fields">
-        ${row.scoringMode === 'grade' ? `<section><h3 class="eval-mark">等级</h3>${renderGradeControl(row, input, false)}</section>` : ''}
+        ${row.scoringMode === 'grade' ? `<section><h3 class="eval-mark">评价等级</h3>${renderGradeControl(row, input, false)}</section>` : ''}
         ${row.scoringMode === 'manual' ? `<section><label class="eval-mark" for="preview-score">手动打分</label>${renderScoreControl(row, mobile)}</section>` : ''}
         ${selectedAttachments.includes('text') ? `<section><label class="eval-mark" for="preview-comment">评语</label>${renderComment(row)}</section>` : ''}
         ${selectedAttachments.some(type => type === 'image' || type === 'video')
